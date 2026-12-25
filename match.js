@@ -93,12 +93,15 @@ function take(o){
  else if(tray.length>=7)finish='lose'
  render()
 }
+const downloads=['Şimdi indir','Download now','Descargar ahora','Baixe agora','Télécharger','Unduh sekarang','今すぐダウンロード','지금 다운로드','حمّل الآن']
 function localize(){
  const i=languages.indexOf(lang)
  t=words[lang].split('|').slice(1)
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'
  $('locale').value=lang;document.title='Matchy World • '+t[4]
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[+e.dataset.t])
+ document.querySelectorAll('[data-dl]').forEach(el=>el.textContent=downloads[i])
+ const badges=$('stores').cloneNode(true);badges.removeAttribute('id');$('badges').replaceChildren(badges)
  const video=document.querySelector('video');video.poster='video/'+lang+'V.jpg';video.src='video/'+lang+'V.mp4'
  $('yt').href='https://youtube.com/shorts/'+shorts[i];$('tt').href='https://www.tiktok.com/@matchyworldd/video/'+tiktoks[i]
  $('restart').ariaLabel=t[13];$('code').setCustomValidity('');historyList(false);podium();if(tiles.length||finish)render()
