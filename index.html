@@ -5,10 +5,10 @@
 <meta name="description" content="Piko ile üç eş taşı bul, katmanları aç ve yedi yuvayı doldurmadan tahtayı temizle. Matchy World’ü tarayıcıda ücretsiz dene.">
 <meta name="theme-color" content="#fff9eb"><link rel="icon" href="img/icon.png">
 <meta property="og:title" content="Matchy World • Play with Piko"><meta property="og:image" content="https://ichbingokhan-droid.github.io/img/0.webp"><meta property="og:url" content="https://ichbingokhan-droid.github.io/">
-<link rel="stylesheet" href="look.css"><script src="words.js" defer></script><script src="match.js" defer></script>
+<link rel="stylesheet" href="look.css"><link rel="stylesheet" href="podium.css"><script src="words.js" defer></script><script src="match.js" defer></script>
 </head><body>
 <header><nav><a href="#" class="brand"><img src="img/icon.png" width="42" height="42" alt="">Matchy World</a>
-<a class="nav" href="#game" data-t="0">Dene</a><a class="nav" href="#clip" data-t="1">Oynanış</a><a class="nav" href="#scores" data-t="2">Haftalık puanlar</a><a class="nav" href="#help" data-t="3">Destek</a>
+<a class="nav" href="#game" data-t="0">Dene</a><a class="nav" href="#clip" data-t="1">Oynanış</a><a class="nav" href="#league" data-t="2">Haftalık puanlar</a><a class="nav" href="#help" data-t="3">Destek</a>
 <select id="locale" aria-label="Language / Dil" dir="ltr"></select></nav></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -17,14 +17,15 @@
 <div class="stores" dir="ltr"><a href="https://apps.apple.com/app/id6850068804"><svg viewBox="0 0 24 24"><path fill="white" d="M17.2 1c0 2.8-2.3 5.2-5.1 5.3C12 3.6 14.3 1.1 17.2 1ZM21 17.1c-.9 2.5-2.9 6-5 6-1.5 0-2.1-.9-4-.9s-2.6.9-4 .9C5.8 23.1 2 17.4 2 12.8 2 9 4.4 6.4 7.6 6.4c1.8 0 3.2 1.1 4.4 1.1 1.1 0 2.8-1.2 4.7-1.2 1.8 0 3.6.8 4.5 2.2-4 2.5-3.8 6.5-.2 8.6Z"/></svg>App Store</a><a href="https://play.google.com/store/apps/details?id=com.matchyworld.puzzle"><svg viewBox="0 0 24 24"><path d="M2 1 13 12 2 23Z" fill="#4acaff"/><path d="M2 1 17 9 13 12Z" fill="#52e18e"/><path d="M2 23 17 15 13 12Z" fill="#ff606b"/><path d="M17 9 23 12 17 15 13 12Z" fill="#ffce52"/></svg>Google Play<small data-t="6">Kapalı test</small></a></div></div>
 <div class="art" aria-hidden="true"><div class="halo"></div><img src="img/hug.webp" class="piko" alt=""><i class="tile t1"><b></b></i><i class="tile t2"><b></b></i><i class="tile t3"><b></b></i><em>✦</em><em>✦</em></div>
 </div></section>
-<section class="game wrap" id="game"><div class="copy">
+<section id="league"><div class="wrap"><label>★ MATCHY WORLD ★</label><h2 data-t="2"></h2><p id="leagueInfo"></p><div id="podium"></div><ol id="top"></ol><small id="stamp"></small></div></section><section class="game wrap" id="game"><div class="copy">
 <label>01 / <span data-t="0"></span></label><h2 data-t="7"></h2><p data-t="8"></p>
 <div class="switch"><button id="daily" data-t="9"></button><button id="gift" data-t="10"></button></div>
 <div class="gift" hidden><form id="claim"><input id="code" placeholder="PIKO" aria-label="Bonus code" maxlength="10" required><button>✓</button></form><small data-t="11"></small></div>
-<div class="scores" id="scores"><h3 data-t="2"></h3><small data-t="12"></small><ol id="ranks"></ol></div></div>
+<div class="scores" id="scores"><h3>Demo</h3><small data-t="12"></small><ol id="ranks"></ol></div></div>
 <div class="frame"><div class="hud"><button id="restart" aria-label="Restart">↻</button><strong id="stage"></strong><span id="count"></span><button id="audio" aria-label="Sound" aria-pressed="false">🔇</button></div>
 <div id="board" dir="ltr"></div><div id="tray" dir="ltr"></div><div id="status" role="status"></div><button id="again" hidden data-t="13"></button></div></section>
 <section id="clip"><div class="wrap reel"><video controls playsinline preload="none" poster="video/trV.jpg" src="video/trV.mp4"></video><div><label>02 / <span data-t="1"></span></label><h2 data-t="14"></h2><p data-t="15"></p><div class="social"><a href="https://youtube.com/shorts/m5OdCOG0YWU" id="yt">YouTube ↗</a><a href="https://www.tiktok.com/@matchyworldd" id="tt">TikTok ↗</a></div></div></div></section>
 </main>
 <footer id="help"><div class="wrap"><img alt="Matchy World" src="img/logo.webp" width="146"><div><a href="https://matchy-world-api.ichbingokhan.workers.dev/support" data-t="3">Destek</a> · <a href="https://matchy-world-api.ichbingokhan.workers.dev/privacy" data-t="16">Gizlilik</a> · <a href="mailto:ichbingokhan@gmail.com">ichbingokhan@gmail.com</a></div><small data-t="17"></small><br><small>© IŞIK YAZILIM · <a href="help.html">TR / EN</a> · <a href="img/NUNITO.txt">Nunito</a> · <a href="img/TWEMOJI.txt">Twemoji CC BY 4.0</a></small></div></footer>
 </body></html>
+
