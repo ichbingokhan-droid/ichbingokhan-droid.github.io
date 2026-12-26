@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://ichbingokhan-droid.github.io/sitemap.xml

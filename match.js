@@ -95,17 +95,26 @@ function take(o){
 }
 const downloads=['Şimdi indir','Download now','Descargar ahora','Baixe agora','Télécharger','Unduh sekarang','今すぐダウンロード','지금 다운로드','حمّل الآن']
 const betaText={"tr":"Android erken erişim|Play Store hesabınla gruba katıl. Grup üyeliği otomatik. Test açıldığında aynı hesapla katılıp oyunu indir. Bağlantı açılmazsa Google Play incelemesi sürüyor olabilir.|Gruba katıl|Teste katıl|Google Play’den indir|Beklerken günlük bulmacayı oyna","en":"Android early access|Join the group with your Play Store account. Membership is automatic. Once the test opens, opt in and install with the same account. If unavailable, Google Play review may still be in progress.|Join group|Join test|Download on Google Play|Play the daily puzzle while you wait","es":"Acceso anticipado en Android|Únete al grupo con tu cuenta de Google Play. La admisión es automática. Cuando se abra la prueba, participa y descarga el juego con la misma cuenta. Google Play podría seguir revisando la versión.|Unirse al grupo|Unirse a la prueba|Descargar en Google Play|Juega al reto diario mientras esperas","pt":"Acesso antecipado no Android|Entre no grupo com sua conta do Google Play. A entrada é automática. Quando o teste abrir, participe e baixe com a mesma conta. A análise do Google Play pode estar em andamento.|Entrar no grupo|Entrar no teste|Baixar no Google Play|Jogue o desafio diário enquanto espera","fr":"Accès anticipé sur Android|Rejoignez automatiquement le groupe avec votre compte Google Play. Dès l’ouverture du test, inscrivez-vous et téléchargez le jeu avec ce compte. Google Play peut encore examiner la version.|Rejoindre le groupe|Rejoindre le test|Télécharger sur Google Play|Jouer au défi du jour en attendant","id":"Akses awal Android|Gabung otomatis ke grup dengan akun Google Play. Saat tes dibuka, ikut dan unduh dengan akun yang sama. Jika belum tersedia, peninjauan Google Play mungkin masih berlangsung.|Gabung grup|Ikuti uji coba|Unduh di Google Play|Mainkan teka-teki harian sambil menunggu","ja":"Android 早期アクセス|Google Play アカウントでグループに参加できます。承認は自動です。テスト開始後、同じアカウントで参加しダウンロードしてください。利用できない場合は審査中の可能性があります。|グループに参加|テストに参加|Google Play で入手|待っている間に今日のパズルで遊ぶ","ko":"Android 사전 체험|Google Play 계정으로 그룹에 가입하면 자동으로 승인됩니다. 테스트가 열리면 같은 계정으로 참여하고 설치하세요. 아직 열리지 않았다면 Google Play 심사 중일 수 있습니다.|그룹 가입|테스트 참여|Google Play에서 다운로드|기다리는 동안 오늘의 퍼즐 즐기기","ar":"الوصول المبكر على Android|انضم تلقائيًا إلى المجموعة بحساب Google Play. عند فتح الاختبار، اشترك ونزّل اللعبة بالحساب نفسه. إذا تعذر الوصول فقد تكون المراجعة مستمرة.|انضم للمجموعة|انضم للاختبار|التنزيل من Google Play|العب لغز اليوم أثناء الانتظار"};
+function choose35(n,play){
+ const v=document.querySelector('video'),file='video/'+(n===23?lang+'V':'reel'+n)
+ v.pause();v.poster=file+'.jpg';v.src=file+'.mp4'
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n))
+ document.querySelector('[data-t="14"]').textContent=n===23?t[14]:n===1?'Üç arabayı gördün mü?':'Hata hangi hamlede?'
+ document.querySelector('[data-t="15"]').textContent=n===23?t[15]:n===1?'İlk bölümde üç kırmızı arabayı bul. Sonra sıra yeşil elmalarda.':'87. bölümde hazne hızla doluyor. Sen hangi taşı seçerdin?'
+ if(play)v.play().catch(()=>{})
+}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>choose35(+b.dataset.n,true))
 function localize(){
  const betaLabels=(betaText[lang]||betaText.en).split("|");document.querySelectorAll("[data-beta]").forEach(el=>el.textContent=betaLabels[+el.dataset.beta]);
  const i=languages.indexOf(lang)
  t=words[lang].split('|').slice(1)
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'
- $('locale').value=lang;document.title='Matchy World • '+t[4]
+ $('locale').value=lang;document.title=lang==='tr'?"Matchy World | Ücretsiz üçlü taş eşleştirme oyunu":'Matchy World • '+t[4]
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[+e.dataset.t])
  document.querySelectorAll('[data-dl]').forEach(el=>el.textContent=downloads[i])
  const badges=$('stores').cloneNode(true);badges.removeAttribute('id');$('badges').replaceChildren(badges)
- const video=document.querySelector('video');video.poster='video/'+lang+'V.jpg';video.src='video/'+lang+'V.mp4'
- $('yt').href='https://youtube.com/shorts/'+shorts[i];$('tt').href='https://www.tiktok.com/@matchyworldd/video/'+tiktoks[i]
+ $('guide').hidden=$('picks').hidden=lang!=='tr'
+ choose35(lang==='tr'?1:23,false)
  $('restart').ariaLabel=t[13];$('code').setCustomValidity('');historyList(false);podium();if(tiles.length||finish)render()
 }
 for(const k of languages)$('locale').add(new Option(words[k].split('|')[0],k))
