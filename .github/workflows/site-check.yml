@@ -17,12 +17,13 @@ jobs:
           from datetime import datetime, timezone
           def check(item):
               root, path = item
+              if root.endswith('pages.dev/') and path.endswith('.html'): path = path[:-5]
               try:
-                  with req.urlopen(root + path, timeout=15) as response:
+                  with req.urlopen(req.Request(root + path,headers={'User-Agent':'MatchyWorld-SiteCheck/1.0 (+https://ichbingokhan-droid.github.io/)'}), timeout=15) as response:
                       assert response.status == 200 and response.geturl() == root + path, 'HTTP or redirect'
                       text = response.read(2000000).decode('utf-8-sig')
                   if not path:
-                      for s in ('Matchy World','apps.apple.com/app/id6850068804','groups.google.com/g/matchy-world-early-access','play.google.com/apps/testing/com.matchyworld.puzzle','play.google.com/store/apps/details?id=com.matchyworld.puzzle','/ @MatchyWorldD'.replace(' ',''),'@matchyworldd'):
+                      for s in ('Matchy World','apps.apple.com/app/id6850068804','groups.google.com/g/matchy-world-early-access','play.google.com/apps/testing/com.matchyworld.puzzle','play.google.com/store/apps/details?id=com.matchyworld.puzzle','/@MatchyWorldD','@matchyworldd'):
                           assert s in text, 'Missing: ' + s
                   elif path == 'app-ads.txt':
                       assert 'google.com, pub-9652516367260947, DIRECT, f08c47fec0942fa0' in text.splitlines(), 'Publisher mismatch'
@@ -34,6 +35,10 @@ jobs:
                   else:
                       assert 'Matchy World' in text, 'Missing title'
                   return root+path,'OK'
+              except req.HTTPError as e:
+                  body=e.read(50000).decode('utf8','replace').lower()
+                  hints=[x for x in ('cloudflare','error 1','access denied','just a moment','attention required','blocked','challenge','suspended','phishing','disabled','unavailable','abuse','restricted','access.cloudflare.com') if x in body]
+                  return root+path, 'HTTP '+str(e.code)+' '+','.join(hints)
               except Exception as e:
                   return root+path, type(e).__name__+': '+str(e)[:120]
           roots=['https://matchyworldtriple.pages.dev/','https://ichbingokhan-droid.github.io/']
