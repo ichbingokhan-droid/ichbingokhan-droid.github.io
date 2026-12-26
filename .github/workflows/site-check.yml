@@ -23,7 +23,7 @@ jobs:
                       assert response.status == 200 and response.geturl() == root + path, 'HTTP or redirect'
                       text = response.read(2000000).decode('utf-8-sig')
                   if not path:
-                      for s in ('Matchy World','apps.apple.com/app/id6850068804','groups.google.com/g/matchy-world-early-access','play.google.com/apps/testing/com.matchyworld.puzzle','play.google.com/store/apps/details?id=com.matchyworld.puzzle','/@MatchyWorldD','@matchyworldd'):
+                      for s in ('Matchy World','apps.apple.com/app/apple-store/id6850068804?pt=130039464&amp;ct=MatchyWeb&amp;mt=8','groups.google.com/g/matchy-world-early-access','play.google.com/apps/testing/com.matchyworld.puzzle','play.google.com/store/apps/details?id=com.matchyworld.puzzle','/@MatchyWorldD','@matchyworldd'):
                           assert s in text, 'Missing: ' + s
                   elif path == 'app-ads.txt':
                       assert 'google.com, pub-9652516367260947, DIRECT, f08c47fec0942fa0' in text.splitlines(), 'Publisher mismatch'
