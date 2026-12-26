@@ -1,0 +1,48 @@
+name: Matchy World site check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 9 * * *'
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public pages, download links and publisher record
+        run: |
+          python3 - <<'PY'
+          import os, sys, urllib.request as req, xml.etree.ElementTree as ET
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, timezone
+          def check(item):
+              root, path = item
+              try:
+                  with req.urlopen(root + path, timeout=15) as response:
+                      assert response.status == 200 and response.geturl() == root + path, 'HTTP or redirect'
+                      text = response.read(2000000).decode('utf-8-sig')
+                  if not path:
+                      for s in ('Matchy World','apps.apple.com/app/id6850068804','groups.google.com/g/matchy-world-early-access','play.google.com/apps/testing/com.matchyworld.puzzle','play.google.com/store/apps/details?id=com.matchyworld.puzzle','/ @MatchyWorldD'.replace(' ',''),'@matchyworldd'):
+                          assert s in text, 'Missing: ' + s
+                  elif path == 'app-ads.txt':
+                      assert 'google.com, pub-9652516367260947, DIRECT, f08c47fec0942fa0' in text.splitlines(), 'Publisher mismatch'
+                  elif path == 'robots.txt':
+                      assert 'Sitemap: '+root+'sitemap.xml' in text, 'Missing sitemap'
+                  elif path == 'sitemap.xml':
+                      urls = [el.text for el in ET.fromstring(text).findall('{*}url/{*}loc')]
+                      assert len(urls)>=3 and root in urls and all(u.startswith(root) for u in urls), 'Unexpected URLs'
+                  else:
+                      assert 'Matchy World' in text, 'Missing title'
+                  return root+path,'OK'
+              except Exception as e:
+                  return root+path, type(e).__name__+': '+str(e)[:120]
+          roots=['https://matchyworldtriple.pages.dev/','https://ichbingokhan-droid.github.io/']
+          with ThreadPoolExecutor(6) as pool:
+              results=list(pool.map(check,[(r,p) for r in roots for p in ('','app-ads.txt','sitemap.xml','robots.txt','help.html','privacy.html')]))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              print('### Matchy World •',datetime.now(timezone.utc).isoformat(),'\n\nURL | Result\n--- | ---',file=out)
+              for url,status in results:
+                  print(url,status)
+                  print(url,'|',status,file=out)
+          sys.exit(any(status!='OK' for _,status in results))
+          PY
